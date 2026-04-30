@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Prototypes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deep: #0B1120;
+      --bg-card: #111827;
+      --bg-elevated: #1A2236;
+      --border: #1E293B;
+      --border-light: #334155;
+      --fg: #F1F5F9;
+      --fg-secondary: #94A3B8;
+      --fg-tertiary: #64748B;
+      --blue: #366BE8;
+      --purple: #A664FD;
+      --teal: #0EA5A0;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --gray-40: #94A3B8;
+      --gradient: linear-gradient(62deg, #225DE6 -4.27%, #A664FD 116.09%);
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, sans-serif;
+      background: var(--bg-deep);
+      color: var(--fg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 15% 30%, rgba(34,93,230,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 20%, rgba(166,100,253,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(14,165,160,0.04) 0%, transparent 50%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 100px 0 72px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-elevated);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      margin-bottom: 28px;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--fg-secondary);
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Prototypes grid */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--fg-tertiary);
+      margin-bottom: 16px;
+    }
+
+    .proto-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 100px;
+    }
+
+    .proto-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proto-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .proto-card:hover {
+      border-color: var(--border-light);
+      background: var(--bg-elevated);
+      transform: translateY(-1px);
+    }
+
+    .proto-card:hover::before {
+      opacity: 1;
+    }
+
+    .proto-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .proto-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .proto-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .proto-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .proto-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .proto-status .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+
+    .status-active { background: rgba(16,185,129,0.1); color: #10B981; }
+    .status-active .dot { background: #10B981; }
+    .status-wip { background: rgba(54,107,232,0.1); color: #366BE8; }
+    .status-wip .dot { background: #366BE8; }
+    .status-archived { background: rgba(100,116,139,0.1); color: #64748B; }
+    .status-archived .dot { background: #64748B; }
+
+    .proto-desc {
+      font-size: 13px;
+      color: var(--fg-secondary);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .proto-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 11px;
+      color: var(--fg-tertiary);
+    }
+
+    .proto-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .proto-arrow {
+      flex-shrink: 0;
+      color: var(--fg-tertiary);
+      transition: all 0.2s;
+      align-self: center;
+    }
+
+    .proto-card:hover .proto-arrow {
+      color: var(--fg-secondary);
+      transform: translateX(3px);
+    }
+
+    /* Footer */
+    .footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 0;
+      text-align: center;
+      font-size: 11px;
+      color: var(--fg-tertiary);
+      background: linear-gradient(transparent, var(--bg-deep) 60%);
+      pointer-events: none;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="mesh-bg"></div>
+
+  <div class="container">
+    <div class="hero">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Product Prototypes
+      </div>
+      <h1>Quick Prototypes</h1>
+      <p>Interactive prototypes for exploring product concepts, testing user flows, and aligning stakeholders. Each prototype brings a design proposal to life.</p>
+    </div>
+
+    <div class="section-label">Prototypes</div>
+
+    <div class="proto-grid" id="proto-grid"></div>
+  </div>
+
+  <div class="footer">Arnaud Viltard &middot; Product</div>
+
+  <script>
+    const PROTOTYPES = [
+      {
+        id: 'genos-exploration',
+        name: 'GenOS Exploration',
+        description: 'Interactive prototype illustrating the Workflow-driven Batching model: Dashboard, Workflow Execution, Batch View, Sample Timeline, and Submit Workflow with Smart Batching.',
+        status: 'active',
+        lastUpdate: '2026-04-30',
+        icon: '🧬',
+        iconBg: 'rgba(54,107,232,0.12)',
+        tags: ['GenOS Foundation', 'Workflows', 'Batches'],
+      },
+    ];
+
+    const STATUS_MAP = {
+      active: { label: 'Active', class: 'status-active' },
+      wip: { label: 'Work in Progress', class: 'status-wip' },
+      archived: { label: 'Archived', class: 'status-archived' },
+    };
+
+    function renderPrototypes() {
+      const grid = document.getElementById('proto-grid');
+      grid.innerHTML = PROTOTYPES.map(proto => {
+        const s = STATUS_MAP[proto.status] || STATUS_MAP.active;
+        const href = `./${proto.id}/`;
+        return `
+          <a class="proto-card" href="${href}">
+            <div class="proto-icon" style="background:${proto.iconBg}">${proto.icon}</div>
+            <div class="proto-body">
+              <div class="proto-header">
+                <span class="proto-name">${proto.name}</span>
+                <span class="proto-status ${s.class}"><span class="dot"></span>${s.label}</span>
+              </div>
+              <div class="proto-desc">${proto.description}</div>
+              <div class="proto-meta">
+                <span>Updated ${proto.lastUpdate}</span>
+                <span>${proto.tags.map(t => t).join(' · ')}</span>
+              </div>
+            </div>
+            <svg class="proto-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        `;
+      }).join('');
+    }
+
+    renderPrototypes();
+  </script>
+</body>
+</html>
